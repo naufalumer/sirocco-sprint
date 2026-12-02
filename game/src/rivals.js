@@ -15,15 +15,16 @@ import { pointAt } from './track.js';
 export function createRivals(track, rng) {
   return CONFIG.rivalPace.map((pace, i) => {
     // Grid slots ahead of the player, behind the line: r.s is relative
-    // to the line, like the player's lapProgress.
-    const start = pointAt(track, track.startS - 70 - i * 34);
+    // to the line, like the player's lapProgress. The player (slot 3,
+    // back 136) starts last, P4/4, so every rival sits ahead of -136.
+    const start = pointAt(track, track.startS - 64 - i * 32);
     return {
       name: ['K. VOSS', 'M. OKAFOR', 'L. TAN'][i],
       color: CONFIG.rivalColors[i],
       pace,
       lateral: CONFIG.rivalLateral[i],
       phase: rng() * Math.PI * 2,
-      s: -70 - i * 34,
+      s: -64 - i * 32,
       speed: 0,
       x: start.x,
       y: start.y,
